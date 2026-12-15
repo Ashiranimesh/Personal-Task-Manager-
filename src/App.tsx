@@ -9,8 +9,18 @@ function App() {
       <Navbar />
       <main>
         <Home />
-        <TaskCard title="Finish React coursework" priority="high" dueDate="2027-01-07" />
-        <TaskCard title="Buy groceries" priority="low" dueDate="2026-12-18" />
+        <TaskCard
+          title="Finish React coursework"
+          description="Complete all CRUD features and tests."
+          priority="high"
+          dueDate="2027-01-07"
+        />
+        <TaskCard
+           title="Buy groceries"
+             description="Rice, vegetables, milk and eggs."
+            priority="low"
+             dueDate="2026-12-18"
+         />
       </main>
       <Footer />
     </>
