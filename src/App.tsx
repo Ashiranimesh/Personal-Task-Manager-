@@ -1,5 +1,16 @@
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+
 function App() {
-  return <h1>Personal Task Manager</h1>;
+  return (
+    <>
+      <Navbar />
+      <main>
+        <h1>Welcome to your Task Manager</h1>
+      </main>
+      <Footer />
+    </>
+  );
 }
 
 export default App;
