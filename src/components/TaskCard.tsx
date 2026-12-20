@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { Priority } from '../types/task';
 
 interface TaskCardProps {
+  id: number;
   title: string;
   description: string;
-  priority: 'low' | 'medium' | 'high';
+  priority: Priority;
   dueDate: string;
 }
 
-function TaskCard({ title, description, priority, dueDate }: TaskCardProps) {
+function TaskCard({ id, title, description, priority, dueDate }: TaskCardProps) {
   const [showDetails, setShowDetails] = useState(false);
 
   return (
@@ -25,6 +28,8 @@ function TaskCard({ title, description, priority, dueDate }: TaskCardProps) {
       </button>
 
       {showDetails && <p>{description}</p>}
+
+      <Link to={`/tasks/${id}`}>View details</Link>
     </article>
   );
 }
