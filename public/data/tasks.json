@@ -1,0 +1,14 @@
+[
+  { "id": 1, "title": "Finish oop coursework", "description": "Complete Springboot project", "priority": "high", "status": "in-progress", "dueDate": "2026-12-28", "category": "University" },
+  { "id": 2, "title": "Revise TypeScript generics", "description": "Read module notes week 4", "priority": "medium", "status": "todo", "dueDate": "2026-12-23", "category": "University" },
+  { "id": 3, "title": "Buy groceries", "description": "Milk, eggs, bread, rice", "priority": "low", "status": "todo", "dueDate": "2026-12-21", "category": "Personal" },
+  { "id": 4, "title": "Gym session", "description": "Leg day, 45 minutes", "priority": "medium", "status": "done", "dueDate": "2026-12-20", "category": "Health" },
+  { "id": 5, "title": "Pay phone bill", "description": "Due before the 24th", "priority": "high", "status": "todo", "dueDate": "2026-12-24", "category": "Finance" },
+  { "id": 6, "title": "Call family", "description": "Weekly catch-up", "priority": "low", "status": "done", "dueDate": "2026-12-19", "category": "Personal" },
+  { "id": 7, "title": "Write README", "description": "Setup steps and screenshots", "priority": "medium", "status": "todo", "dueDate": "2026-12-27", "category": "University" },
+  { "id": 8, "title": "Book dentist appointment", "description": "Check-up", "priority": "low", "status": "todo", "dueDate": "2027-01-05", "category": "Health" },
+  { "id": 9, "title": "Update CV", "description": "Add React project", "priority": "medium", "status": "in-progress", "dueDate": "2026-12-30", "category": "Career" },
+  { "id": 10, "title": "Clean desk", "description": "Organise notes and cables", "priority": "low", "status": "todo", "dueDate": "2026-12-22", "category": "Personal" },
+  { "id": 11, "title": "Budget for January", "description": "Plan spending in a spreadsheet", "priority": "medium", "status": "todo", "dueDate": "2026-12-31", "category": "Finance" },
+  { "id": 12, "title": "Deploy to GitHub Pages", "description": "Check routes work live", "priority": "high", "status": "todo", "dueDate": "2026-12-26", "category": "University" }
+]

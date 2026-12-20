@@ -1,14 +1,15 @@
+export type Priority = 'low' | 'medium' | 'high';
 export type TaskStatus = 'todo' | 'in-progress' | 'done';
-export type TaskPriority = 'low' | 'medium' | 'high';
-export type TaskCategory = 'Work' | 'Study' | 'Personal' | 'Health';
 
 export interface Task {
-  id: string;
+  id: number;
   title: string;
   description: string;
+  priority: Priority;
   status: TaskStatus;
-  priority: TaskPriority;
-  category: TaskCategory;
-  dueDate: string;   // "YYYY-MM-DD"
-  createdAt: string;
+  dueDate: string; 
+  category: string;
 }
+
+
+export type NewTask = Omit<Task, 'id'>;
