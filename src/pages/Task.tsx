@@ -1,29 +1,26 @@
+import { useEffect, useState } from 'react';
 import TaskCard from '../components/TaskCard';
 import type { Task } from '../types/task';
-
-// Temporary data: in Week 3 this will come from public/data/tasks.json
-const tasks: Task[] = [
-  {
-    id: '1', title: 'Finish React coursework',
-    description: 'Complete all CRUD features and tests.',
-    status: 'in-progress', priority: 'high', category: 'Study',
-    dueDate: '2027-01-07', createdAt: '2026-12-01T09:00:00Z',
-  },
-  {
-    id: '2', title: 'Buy groceries',
-    description: 'Rice, vegetables, milk and eggs.',
-    status: 'todo', priority: 'low', category: 'Personal',
-    dueDate: '2026-12-18', createdAt: '2026-12-04T17:00:00Z',
-  },
-  {
-    id: '3', title: 'Morning run',
-    description: '5 km run around the park.',
-    status: 'done', priority: 'medium', category: 'Health',
-    dueDate: '2026-12-10', createdAt: '2026-12-03T06:15:00Z',
-  },
-];
+import { getTasks } from '../services/taskService';
 
 function Tasks() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    getTasks()
+      .then(setTasks)
+      .catch((err: unknown) =>
+        setError(err instanceof Error ? err.message : 'Something went wrong'),
+      )
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  if (isLoading) return <p role="status">Loading tasks…</p>;
+  if (error) return <p role="alert">Error: {error}</p>;
+  if (tasks.length === 0) return <p>No tasks yet.</p>;
+
   return (
     <section>
       <h1>My Tasks</h1>
