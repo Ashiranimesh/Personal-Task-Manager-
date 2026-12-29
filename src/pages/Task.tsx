@@ -1,24 +1,21 @@
-import { useEffect, useState } from 'react';
+
+import { useEffect } from 'react';
 import TaskCard from '../components/TaskCard';
-import type { Task } from '../types/task';
-import { getTasks } from '../services/taskService';
+import { useTaskStore } from '../store/taskStore';
 
 function Tasks() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const tasks = useTaskStore((state) => state.tasks);
+  const loading = useTaskStore((state) => state.loading);
+  const hasLoaded = useTaskStore((state) => state.hasLoaded);
+  const error = useTaskStore((state) => state.error);
+  const fetchTasks = useTaskStore((state) => state.fetchTasks);
 
   useEffect(() => {
-    getTasks()
-      .then(setTasks)
-      .catch((err: unknown) =>
-        setError(err instanceof Error ? err.message : 'Something went wrong'),
-      )
-      .finally(() => setIsLoading(false));
-  }, []);
+    fetchTasks();
+  }, [fetchTasks]);
 
-  if (isLoading) return <p role="status">Loading tasks…</p>;
-  if (error) return <p role="alert">Error: {error}</p>;
+   if (error) return <p role="alert">Error: {error}</p>;
+  if (loading || !hasLoaded) return <p role="status">Loading tasks…</p>;
   if (tasks.length === 0) return <p>No tasks yet.</p>;
 
   return (

@@ -1,25 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import type { Task } from '../types/task';
-import { getTaskById } from '../services/taskService';
+import { useTaskStore } from '../store/taskStore';
 
 function TaskDetail() {
   const { id } = useParams<{ id: string }>();
-  const [task, setTask] = useState<Task | undefined>();
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const task = useTaskStore((state) => state.tasks.find((t) => t.id === Number(id)));
+  const hasLoaded = useTaskStore((state) => state.hasLoaded);
+  const error = useTaskStore((state) => state.error);
+  const fetchTasks = useTaskStore((state) => state.fetchTasks);
 
   useEffect(() => {
-    getTaskById(Number(id))
-      .then(setTask)
-      .catch((err: unknown) =>
-        setError(err instanceof Error ? err.message : 'Something went wrong'),
-      )
-      .finally(() => setIsLoading(false));
-  }, [id]);
+    fetchTasks();
+  }, [fetchTasks]);
 
-  if (isLoading) return <p role="status">Loading task…</p>;
   if (error) return <p role="alert">Error: {error}</p>;
+  if (!hasLoaded) return <p role="status">Loading task…</p>;
   if (!task) return <p>Task not found. <Link to="/tasks">Back to tasks</Link></p>;
 
   return (

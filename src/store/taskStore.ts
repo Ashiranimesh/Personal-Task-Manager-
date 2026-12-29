@@ -1,4 +1,3 @@
-
 import { create } from 'zustand';
 import type { Task, NewTask } from '../types/task';
 
@@ -12,6 +11,7 @@ import {
 interface TaskState {
   tasks: Task[];
   loading: boolean;
+  hasLoaded: boolean;
   error: string | null;
 
   fetchTasks: () => Promise<void>;
@@ -20,20 +20,23 @@ interface TaskState {
   removeTask: (id: number) => Promise<void>;
 }
 
-export const useTaskStore = create<TaskState>()((set) => ({
+export const useTaskStore = create<TaskState>()((set, get) => ({
   // Initial state
   tasks: [],
   loading: false,
+  hasLoaded: false,
   error: null,
 
   // READ: Fetch all tasks
   fetchTasks: async () => {
+    // Load the JSON once, so later visits don't overwrite CRUD changes
+    if (get().hasLoaded || get().loading) return;
     set({ loading: true, error: null });
 
     try {
       const tasks = await getTasks();
-      set({ tasks });
-    } catch (error) {
+      set({ tasks, hasLoaded: true });
+    } catch {
       set({ error: 'Failed to load tasks' });
     } finally {
       set({ loading: false });
@@ -49,7 +52,7 @@ export const useTaskStore = create<TaskState>()((set) => ({
         tasks: [...state.tasks, createdTask],
         error: null,
       }));
-    } catch (error) {
+    } catch {
       set({ error: 'Failed to create task' });
     }
   },
@@ -67,7 +70,7 @@ export const useTaskStore = create<TaskState>()((set) => ({
         ),
         error: null,
       }));
-    } catch (error) {
+    } catch {
       set({ error: 'Failed to update task' });
     }
   },
@@ -81,7 +84,7 @@ export const useTaskStore = create<TaskState>()((set) => ({
         tasks: state.tasks.filter((task) => task.id !== deletedId),
         error: null,
       }));
-    } catch (error) {
+    } catch {
       set({ error: 'Failed to delete task' });
     }
   },
