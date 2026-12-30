@@ -10,7 +10,7 @@ export interface LoginResponse {
 }
 
 const DEMO_USERNAME = 'demo';
-const DEMO_PASSWORD = 'demo123';
+const DEMO_PASSWORD = 'Demo@45)';
 const TOKEN_LIFETIME_MS = 60 * 60 * 1000; // 1 hour
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
