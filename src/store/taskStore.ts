@@ -43,49 +43,21 @@ export const useTaskStore = create<TaskState>()((set, get) => ({
     }
   },
 
-  // CREATE: Add a new task
+  // Create, update and delete let errors reach the component that called them
   addTask: async (newTask) => {
-    try {
-      const createdTask = await createTask(newTask);
-
-      set((state) => ({
-        tasks: [...state.tasks, createdTask],
-        error: null,
-      }));
-    } catch {
-      set({ error: 'Failed to create task' });
-    }
+    const createdTask = await createTask(newTask);
+    set((state) => ({ tasks: [...state.tasks, createdTask] }));
   },
 
-  // UPDATE: Edit an existing task
   editTask: async (task) => {
-    try {
-      const updatedTask = await updateTask(task);
-
-      set((state) => ({
-        tasks: state.tasks.map((existingTask) =>
-          existingTask.id === updatedTask.id
-            ? updatedTask
-            : existingTask
-        ),
-        error: null,
-      }));
-    } catch {
-      set({ error: 'Failed to update task' });
-    }
+    const updatedTask = await updateTask(task);
+    set((state) => ({
+      tasks: state.tasks.map((t) => (t.id === updatedTask.id ? updatedTask : t)),
+    }));
   },
 
-  // DELETE: Remove a task
   removeTask: async (id) => {
-    try {
-      const deletedId = await deleteTask(id);
-
-      set((state) => ({
-        tasks: state.tasks.filter((task) => task.id !== deletedId),
-        error: null,
-      }));
-    } catch {
-      set({ error: 'Failed to delete task' });
-    }
+    const deletedId = await deleteTask(id);
+    set((state) => ({ tasks: state.tasks.filter((t) => t.id !== deletedId) }));
   },
 }));

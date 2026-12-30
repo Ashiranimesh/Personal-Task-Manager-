@@ -1,5 +1,5 @@
-
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import TaskCard from '../components/TaskCard';
 import { useTaskStore } from '../store/taskStore';
 
@@ -14,13 +14,15 @@ function Tasks() {
     fetchTasks();
   }, [fetchTasks]);
 
-   if (error) return <p role="alert">Error: {error}</p>;
+  if (error) return <p role="alert">Error: {error}</p>;
   if (loading || !hasLoaded) return <p role="status">Loading tasks…</p>;
-  if (tasks.length === 0) return <p>No tasks yet.</p>;
 
   return (
     <section>
       <h1>My Tasks</h1>
+      <p>Changes are not saved permanently and will be lost if you refresh the page.</p>
+      <Link to="/tasks/new">Add new task</Link>
+      {tasks.length === 0 && <p>No tasks yet.</p>}
       {tasks.map((task) => (
         <TaskCard
           key={task.id}

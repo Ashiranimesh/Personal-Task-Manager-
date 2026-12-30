@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTaskStore } from '../store/taskStore';
 
 function TaskDetail() {
@@ -8,6 +8,24 @@ function TaskDetail() {
   const hasLoaded = useTaskStore((state) => state.hasLoaded);
   const error = useTaskStore((state) => state.error);
   const fetchTasks = useTaskStore((state) => state.fetchTasks);
+
+  const removeTask = useTaskStore((state) => state.removeTask);
+  const navigate = useNavigate();
+  const [isConfirming, setIsConfirming] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  async function handleDelete(taskId: number) {
+    setIsDeleting(true);
+    setDeleteError(null);
+    try {
+      await removeTask(taskId);
+      navigate('/tasks');
+    } catch {
+      setDeleteError('Could not delete the task. Please try again.');
+      setIsDeleting(false);
+    }
+  }
 
   useEffect(() => {
     fetchTasks();
@@ -27,6 +45,23 @@ function TaskDetail() {
         <dt>Category</dt><dd>{task.category}</dd>
         <dt>Due</dt><dd>{task.dueDate}</dd>
       </dl>
+      <Link to={`/tasks/${task.id}/edit`}>Edit task</Link>
+
+      {isConfirming ? (
+        <div role="group" aria-labelledby="confirm-delete">
+          <p id="confirm-delete">Delete “{task.title}”? This cannot be undone.</p>
+          <button type="button" autoFocus onClick={() => setIsConfirming(false)} disabled={isDeleting}>
+            Cancel
+          </button>
+          <button type="button" onClick={() => handleDelete(task.id)} disabled={isDeleting}>
+            {isDeleting ? 'Deleting…' : 'Yes, delete'}
+          </button>
+        </div>
+      ) : (
+        <button type="button" onClick={() => setIsConfirming(true)}>Delete task</button>
+      )}
+      {deleteError && <p role="alert">{deleteError}</p>}
+
       <Link to="/tasks">← Back to tasks</Link>
     </article>
   );
