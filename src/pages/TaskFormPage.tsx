@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import StatusMessage from '../components/StatusMessage';
 import TaskForm from '../components/TaskForm';
 import { useTaskStore } from '../store/taskStore';
 import type { NewTask } from '../types/task';
@@ -27,8 +28,8 @@ function TaskFormPage() {
     fetchTasks();
   }, [fetchTasks]);
 
-  if (error) return <p role="alert">Error: {error}</p>;
-  if (!hasLoaded) return <p role="status">Loading…</p>;
+  if (error) return <StatusMessage type="error">Error: {error}</StatusMessage>;
+  if (!hasLoaded) return <StatusMessage>Loading…</StatusMessage>;
   if (id && !task) return <p>Task not found. <Link to="/tasks">Back to tasks</Link></p>;
 
   async function handleSubmit(values: NewTask) {
