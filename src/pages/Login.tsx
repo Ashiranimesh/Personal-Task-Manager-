@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import Button from '../components/Button';
+import FormField from '../components/FormField';
+import StatusMessage from '../components/StatusMessage';
 
 function Login() {
   const login = useAuthStore((state) => state.login);
@@ -37,8 +40,7 @@ function Login() {
       <p>Demo account: <strong>demo</strong> / <strong>demo123</strong> (simulated login, not a real account).</p>
 
       <form onSubmit={handleSubmit} noValidate>
-        <div>
-          <label htmlFor="username">Username</label>
+        <FormField id="username" label="Username">
           <input
             id="username"
             type="text"
@@ -46,10 +48,9 @@ function Login() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
-        </div>
+        </FormField>
 
-        <div>
-          <label htmlFor="password">Password</label>
+        <FormField id="password" label="Password">
           <input
             id="password"
             type="password"
@@ -57,13 +58,13 @@ function Login() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-        </div>
+        </FormField>
 
-        {error && <p role="alert">{error}</p>}
+        {error && <StatusMessage type="error">{error}</StatusMessage>}
 
-        <button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Logging in…' : 'Log in'}
-        </button>
+        </Button>
       </form>
     </section>
   );

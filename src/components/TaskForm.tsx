@@ -1,6 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import type { NewTask } from '../types/task';
 import { validateTask } from '../utils/validation';
+import Button from './Button';
+import FormField from './FormField';
+import StatusMessage from './StatusMessage';
 
 interface TaskFormProps {
   initialValues: NewTask;
@@ -35,7 +38,7 @@ function TaskForm({ initialValues, originalDueDate, submitLabel, onSubmit }: Tas
   }
 
   function errorFor(name: keyof NewTask) {
-    return touched[name] && errors[name] ? <p id={`${name}-error`}>{errors[name]}</p> : null;
+    return touched[name] ? errors[name] : undefined;
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -53,48 +56,38 @@ function TaskForm({ initialValues, originalDueDate, submitLabel, onSubmit }: Tas
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div>
-        <label htmlFor="title">Title</label>
+      <FormField id="title" label="Title" error={errorFor('title')}>
         <input type="text" {...fieldProps('title')} />
-        {errorFor('title')}
-      </div>
-      <div>
-        <label htmlFor="description">Description</label>
+      </FormField>
+      <FormField id="description" label="Description" error={errorFor('description')}>
         <textarea {...fieldProps('description')} />
-        {errorFor('description')}
-      </div>
-      <div>
-        <label htmlFor="priority">Priority</label>
+      </FormField>
+      <FormField id="priority" label="Priority">
         <select {...fieldProps('priority')}>
           <option value="low">Low</option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
         </select>
-      </div>
-      <div>
-        <label htmlFor="status">Status</label>
+      </FormField>
+      <FormField id="status" label="Status">
         <select {...fieldProps('status')}>
           <option value="todo">To do</option>
           <option value="in-progress">In progress</option>
           <option value="done">Done</option>
         </select>
-      </div>
-      <div>
-        <label htmlFor="category">Category</label>
+      </FormField>
+      <FormField id="category" label="Category" error={errorFor('category')}>
         <input type="text" {...fieldProps('category')} />
-        {errorFor('category')}
-      </div>
-      <div>
-        <label htmlFor="dueDate">Due date</label>
+      </FormField>
+      <FormField id="dueDate" label="Due date" error={errorFor('dueDate')}>
         <input type="date" {...fieldProps('dueDate')} />
-        {errorFor('dueDate')}
-      </div>
+      </FormField>
 
-      {saveError && <p role="alert">{saveError}</p>}
+      {saveError && <StatusMessage type="error">{saveError}</StatusMessage>}
 
-      <button type="submit" disabled={isInvalid || isSaving}>
+      <Button type="submit" disabled={isInvalid || isSaving}>
         {isSaving ? 'Saving…' : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }
